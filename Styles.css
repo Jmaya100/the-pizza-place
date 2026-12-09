@@ -1,0 +1,834 @@
+/*
+The Pizza Place
+author: Jovanni Maya
+class: Interactive Design
+*/
+
+
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #F3E6C8;
+  background: #6B503A url("images/wood-dark.jpg") center top / 900px repeat;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4, p, ul, dl {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+/* photoshop this */
+/* WOOD BACKGROUNDS */
+/* sections are see-through so the page looks like one piece of wood */
+.dark-wood, .light-wood {
+  background: transparent;
+}
+
+/* the nav still needs wood behind it since it sticks to the top */
+.site-header {
+  background: #6B503A url("images/wood-dark.jpg") center top / 900px repeat;
+}
+
+/* shadow so the text shows up on the wood */
+.dark-wood, .light-wood {
+  text-shadow: 0 1px 2px rgba(20, 12, 6, 0.7), 0 0 14px rgba(20, 12, 6, 0.4);
+}
+
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+  text-shadow: none;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  font-size: 22px;
+  padding: 8px 22px;
+}
+
+.btn-primary {
+  background-color: #8E1B1B;
+  color: #F3E6C8;
+}
+
+.btn-primary:hover {
+  background-color: #A52222;
+}
+
+.btn-outline {
+  border-color: #F3E6C8;
+  color: #F3E6C8;
+}
+
+.btn-outline-dark {
+  border-color: #2B1D14;
+  color: #2B1D14;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+
+/* TAG */
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #2B1D14;
+  background-color: #C9A24A;
+  padding: 4px 14px;
+  border-radius: 4px;
+  text-shadow: none;
+}
+
+
+/* NAV */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 3px solid #C9A24A;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.logo {
+  font-family: 'Lobster', cursive;
+  font-size: 34px;
+  color: #F3E6C8;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #C9A24A;
+}
+
+
+/* HERO */
+.hero {
+  padding: 56px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero h1 {
+  font-family: 'Lobster', cursive;
+  font-weight: normal;
+  font-size: 96px;
+  line-height: 1;
+}
+
+.hero p {
+  font-size: 22px;
+  max-width: 520px;
+}
+
+
+/* PHOTOS */
+.photo {
+  width: 100%;
+  object-fit: cover;
+  border: 6px solid #F3E6C8;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 29, 20, 0.25);
+  background-color: #6B503A;
+}
+
+.hero .photo {
+  height: 520px;
+}
+
+
+/* INFO BAR */
+.info-bar {
+  border-top: 4px solid #C9A24A;
+  border-bottom: 4px solid #C9A24A;
+  padding: 32px 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.info-bar h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #C9A24A;
+  margin-bottom: 4px;
+}
+
+.info-bar p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.phone {
+  font-weight: normal;
+  font-size: 22px;
+  text-decoration: none;
+}
+
+
+/* HEADINGS */
+.menu-title {
+  font-family: 'Lobster', cursive;
+  font-weight: normal;
+  font-size: 80px;
+  line-height: 1;
+}
+
+.menu-sub {
+  font-size: 20px;
+  margin: 8px 0 32px 0;
+}
+
+.section-heading {
+  font-family: 'Lobster', cursive;
+  font-weight: normal;
+  font-size: 50px;
+  line-height: 1.2;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  border-bottom: 3px solid #C9A24A;
+  box-shadow: 0 3px 4px -2px rgba(20, 12, 6, 0.6);
+}
+
+.sub-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #C9A24A;
+  margin: 24px 0 16px 0;
+  display: inline-block;
+  background-color: #24452F;
+  padding: 6px 16px;
+  border-radius: 6px;
+  text-shadow: none;
+}
+
+
+/* MENU TABS */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.tab {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 1.5px solid #C9A24A;
+  border-radius: 50px;
+}
+
+.tab:hover {
+  background-color: rgba(201, 162, 74, 0.2);
+}
+
+.tab.active {
+  background-color: #8E1B1B;
+  border-color: #8E1B1B;
+  text-shadow: none;
+}
+
+
+/* NOTE BARS */
+.note-bar {
+  background-color: #24452F;
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  text-shadow: none;
+}
+
+.note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  margin: 24px 0 0 0;
+}
+
+.note-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.note-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #C9A24A;
+  margin-right: 6px;
+}
+
+.note-price {
+  color: #C9A24A;
+}
+
+.dressings {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+
+/* NAILS */
+/* nail.png in all 4 corners of the paper boxes */
+.card, .paper-panel, .visit-info, .topping-row {
+  background-color: #F3E6C8;
+  background-image: url("images/nail.png"), url("images/nail.png"), url("images/nail.png"), url("images/nail.png");
+  background-position: left 8px top 8px, right 8px top 8px, left 8px bottom 8px, right 8px bottom 8px;
+  background-repeat: no-repeat;
+  color: #2B1D14;
+  text-shadow: none;
+}
+
+
+/* MENU CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 271px;
+  padding: 24px;
+  border: 1px solid rgba(43, 29, 20, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(43, 29, 20, 0.12);
+}
+
+.card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+
+.card p {
+  font-size: 16px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 20px;
+  color: #8E1B1B;
+  white-space: nowrap;
+}
+
+/* keeps the prices at the bottom so they line up */
+.pizza-card .sizes {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+
+/* SIZE TAGS */
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sizes li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  background-color: rgba(201, 162, 74, 0.28);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1;
+  color: #8E1B1B;
+}
+
+.sizes b {
+  font-weight: 900;
+  font-size: 15px;
+  color: #2B1D14;
+}
+
+
+/* BUILD YOUR OWN */
+.steps {
+  display: grid;
+  grid-template-columns: 410px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.step-num {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #8E1B1B;
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  text-shadow: none;
+}
+
+.topping-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.group-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.toppings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toppings li {
+  background-color: #E6D5AE;
+  border: 1px solid rgba(43, 29, 20, 0.25);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #2B1D14;
+}
+
+
+/* DRINK MENU */
+.paper-panel {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(43, 29, 20, 0.12);
+  padding: 32px 40px;
+}
+
+
+/* COCKTAILS */
+.cocktail-list {
+  columns: 2;
+  column-gap: 64px;
+}
+
+.drink {
+  break-inside: avoid;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(43, 29, 20, 0.2);
+}
+
+.drink-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.drink h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+}
+
+.drink p {
+  font-size: 16px;
+}
+
+.blended {
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  background-color: #24452F;
+  color: #F3E6C8;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+
+/* BEER, WINE & SELTZER */
+.drink-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 56px;
+}
+
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #8E1B1B;
+}
+
+.group-head h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+.group-head .price {
+  font-size: 22px;
+}
+
+.drink-items li {
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(43, 29, 20, 0.2);
+}
+
+.drink-items li:last-child {
+  border-bottom: none;
+}
+
+.drink-items em {
+  display: block;
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+
+/* SOFT DRINKS */
+.soft-drinks {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 28px 40px;
+}
+
+.soft-drinks .toppings {
+  flex: 1;
+}
+
+.soft-drinks .toppings li {
+  background-color: rgba(201, 162, 74, 0.28);
+  border: none;
+  font-size: 18px;
+  padding: 10px 18px;
+}
+
+.soft-price {
+  font-weight: bold;
+  font-size: 36px;
+  color: #8E1B1B;
+  padding-left: 40px;
+  border-left: 1px solid rgba(43, 29, 20, 0.2);
+}
+
+
+/* OUR HISTORY */
+.history-grid {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.history-photo {
+  height: 560px;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.story-title {
+  font-family: 'Lobster', cursive;
+  font-weight: normal;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.story p {
+  line-height: 1.65;
+}
+
+
+/* VISIT US */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: 48px;
+}
+
+.map {
+  width: 100%;
+  min-height: 500px;
+  border: 6px solid #F3E6C8;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 29, 20, 0.25);
+  background-color: #E6D5AE;
+}
+
+.visit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.visit-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: normal;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #8E1B1B;
+  margin-top: 16px;
+}
+
+.visit-info h3:first-child {
+  margin-top: 0;
+}
+
+.visit-info p {
+  font-size: 17px;
+}
+
+.visit-info .btn {
+  font-size: 22px;
+  padding: 10px 22px;
+}
+
+.visit-info .btn-row {
+  margin-top: 16px;
+}
+
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(43, 29, 20, 0.2);
+  font-size: 17px;
+}
+
+.hours dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 72px;
+  }
+
+  .card-grid, .drink-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .steps, .history-grid, .visit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-photo {
+    height: 420px;
+  }
+}
+
+
+/* PHONE */
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .nav {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .hero-grid, .info-grid, .card-grid, .drink-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
+
+  .hero .photo {
+    height: 320px;
+  }
+
+  .info-grid {
+    gap: 20px;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .topping-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cocktail-list {
+    columns: 1;
+  }
+
+  .paper-panel {
+    padding: 24px;
+  }
+
+  .soft-drinks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .soft-price {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .menu-title {
+    font-size: 56px;
+  }
+
+  .section-heading {
+    font-size: 36px;
+  }
+}
