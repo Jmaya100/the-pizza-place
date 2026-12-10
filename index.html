@@ -66,13 +66,19 @@
       </div>
     </section>
 
-    <!-- MENU + APPETIZERS -->
-    <section id="menu" class="section light-wood">
+    <!-- MENU (the tabs bar sticks while you scroll anywhere in here) -->
+    <div class="menu-area">
+
+    <section id="menu" class="menu-intro light-wood">
       <div class="container">
         <h2 class="menu-title">Menu</h2>
         <p class="menu-sub">Pizza, sandwiches, salads and cocktails. Everything house-made.</p>
+      </div>
+    </section>
 
-        <!-- MENU TABS -->
+    <!-- MENU TABS -->
+    <div class="tabs-bar">
+      <div class="container">
         <nav class="tabs" aria-label="Menu categories">
           <a href="#appetizers" class="tab active">Appetizers</a>
           <a href="#pizza" class="tab">Pizza</a>
@@ -83,8 +89,13 @@
           <a href="#beer-wine" class="tab">Beer, Wine &amp; Seltzer</a>
           <a href="#soft-drinks" class="tab">Soft Drinks</a>
         </nav>
+      </div>
+    </div>
 
-        <div id="appetizers" class="category">
+    <!-- APPETIZERS -->
+    <section id="appetizers" class="section light-wood">
+      <div class="container">
+        <div class="category">
           <h3 class="section-heading">Appetizers</h3>
           <!-- MENU ITEMS -->
           <div class="card-grid">
@@ -309,6 +320,8 @@
       </div>
     </section>
 
+    </div>
+
     <!-- OUR HISTORY -->
     <section id="history" class="section dark-wood">
       <div class="container">
@@ -357,5 +370,24 @@
     </section>
 
   </main>
+  <!-- highlights the tab for the section you're looking at -->
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+
+    window.addEventListener("scroll", function () {
+      let current = "appetizers";
+
+      tabs.forEach(function (tab) {
+        const section = document.querySelector(tab.getAttribute("href"));
+        if (section.getBoundingClientRect().top < 200) {
+          current = section.id;
+        }
+      });
+
+      tabs.forEach(function (tab) {
+        tab.classList.toggle("active", tab.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
 </body>
 </html>

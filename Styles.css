@@ -265,7 +265,7 @@ a {
 
 .menu-sub {
   font-size: 20px;
-  margin: 8px 0 32px 0;
+  margin: 8px 0 0 0;
 }
 
 .section-heading {
@@ -295,11 +295,31 @@ a {
 
 
 /* MENU TABS */
+.menu-intro {
+  padding: 56px 0 24px 0;
+}
+
+/* the tabs stick under the nav while you scroll through the menu */
+.tabs-bar {
+  position: sticky;
+  top: 88px;
+  z-index: 9;
+  padding: 12px 0;
+  background-color: rgba(60, 42, 30, 0.95);
+  border-top: 2px solid #C9A24A;
+  border-bottom: 2px solid #C9A24A;
+  box-shadow: 0 6px 12px rgba(20, 12, 6, 0.35);
+}
+
+/* so the section titles don't hide behind the nav and tabs when you click a tab */
+.menu-area .section {
+  scroll-margin-top: 180px;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 40px;
 }
 
 .tab {
@@ -764,6 +784,28 @@ a {
 @media (max-width: 700px) {
   body {
     font-size: 16px;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .tabs-bar {
+    top: 0;
+  }
+
+  /* one row of tabs you can swipe sideways */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .tab {
+    flex-shrink: 0;
+  }
+
+  .menu-area .section {
+    scroll-margin-top: 90px;
   }
 
   .nav {
